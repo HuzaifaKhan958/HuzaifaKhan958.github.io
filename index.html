@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohammad Huzaifa Ahmed Khan</title>
+<meta name="description" content="Electronics engineer from Karachi applying for a research master's in decentralized renewable energy systems. Research Assistant at Habib University, formerly Research Officer at NUST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+/* Layout: one reading column (~44rem) inside a 1080px frame, sticky top nav, figures and grids use the full frame.
+   Palette: a printed circuit board. Solder-mask green for everything you can click, gold (the colour of the pads, and of sunlight) for
+   highlights and data, graphite text on plain white. Dark mode is the same board with the lights off.
+   Type: one family, Archivo, used across its width axis. Expanded and heavy for headings, like an equipment nameplate;
+   normal width for reading; semi-condensed for the parameter labels, like the left column of a component datasheet. */
+:root{
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --wash:#F2F5F3;
+  --ink:#1C2421;
+  --ink-2:#4A5450;
+  --ink-3:#69736E;
+  --rule:#E3E8E5;
+  --rule-strong:#C8D1CC;
+  --accent:#0E6B47;
+  --accent-ink:#0B5C3C;
+  --accent-wash:#E6F2EB;
+  --solid:#0E6B47;
+  --on-solid:#FFFFFF;
+  --on-solid-2:#CFE6DA;
+  --gold:#D39A0E;
+  --gold-wash:#FCF3DC;
+  --link:#0B5C3C;
+  --bar-mean:#2D3D36;
+  --study:#55615B;
+  --industry:#BAC3BE;
+  --backdrop:rgba(12,22,17,.72);
+  --f-display:"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-body:"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --w-nameplate:116%;
+  --w-heading:110%;
+  --w-label:88%;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1814; --surface:#15211B; --wash:#1B2A22; --ink:#E5ECE8; --ink-2:#AEBBB4; --ink-3:#88978F;
+    --rule:#23352C; --rule-strong:#355042; --accent:#6CC99A; --accent-ink:#86D6AD; --accent-wash:#183427;
+    --solid:#1F6447; --on-solid:#F0F5F2; --on-solid-2:#B5D6C4; --gold:#E2B13D; --gold-wash:#2A2615; --link:#86D6AD;
+    --bar-mean:#A7BAB0; --study:#7F9188; --industry:#3E5047; --backdrop:rgba(0,0,0,.78);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1814; --surface:#15211B; --wash:#1B2A22; --ink:#E5ECE8; --ink-2:#AEBBB4; --ink-3:#88978F;
+  --rule:#23352C; --rule-strong:#355042; --accent:#6CC99A; --accent-ink:#86D6AD; --accent-wash:#183427;
+  --solid:#1F6447; --on-solid:#F0F5F2; --on-solid-2:#B5D6C4; --gold:#E2B13D; --gold-wash:#2A2615; --link:#86D6AD;
+  --bar-mean:#A7BAB0; --study:#7F9188; --industry:#3E5047; --backdrop:rgba(0,0,0,.78);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.62 var(--f-body);font-stretch:100%;font-feature-settings:"kern"}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+p{margin:0}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--gold)}
+a:hover{color:var(--accent);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--f-display);color:var(--ink);margin:0;text-wrap:balance}
+h1{font-weight:780;font-stretch:var(--w-nameplate);font-size:clamp(2rem,4.6vw,2.75rem);line-height:1.06;letter-spacing:-.022em}
+h2{font-weight:740;font-stretch:var(--w-heading);font-size:clamp(1.6rem,3.2vw,2.05rem);line-height:1.14;letter-spacing:-.018em}
+h3{font-weight:700;font-stretch:106%;font-size:1.3rem;line-height:1.28;letter-spacing:-.01em}
+h4{font-weight:700;font-stretch:104%;font-size:1.05rem;line-height:1.35}
+
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:44rem}
+.prose{display:grid;gap:1em;max-width:44rem}
+.muted{color:var(--ink-2)}
+.eyebrow{font:650 .98rem/1.3 var(--f-body);font-stretch:var(--w-label);color:var(--accent-ink)}
+.mono{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;gap:20px;min-height:58px}
+.brand{font:780 1.05rem/1 var(--f-display);font-stretch:var(--w-nameplate);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 .9rem/1 var(--f-body);color:var(--ink-2);text-decoration:none;padding:9px 10px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:var(--wash);color:var(--ink)}
+@media (max-width:600px){.brand{display:none}.nav{margin-left:0}}
+
+/* Sections */
+main section{padding-block:72px;border-top:1px solid var(--rule);scroll-margin-top:58px}
+.section-head{display:grid;gap:10px;margin-bottom:32px;max-width:44rem}
+.section-head > p:not(.eyebrow){color:var(--ink-2)}
+
+/* Hero */
+.hero{padding-block:52px 64px}
+.hero-grid{display:grid;grid-template-columns:176px minmax(0,1fr);gap:36px;align-items:start}
+.portrait{width:176px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--rule)}
+.hero-text{display:grid;gap:16px;min-width:0}
+.lead{font-size:1.24rem;line-height:1.5;max-width:40rem;letter-spacing:-.003em}
+.hero-sub{color:var(--ink-2);max-width:40rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .92rem/1.2 var(--f-body);padding:10px 14px;border-radius:6px;border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none;background:var(--surface);cursor:pointer}
+.btn:hover{border-color:var(--ink-3);color:var(--ink)}
+.btn.primary{background:var(--solid);color:var(--on-solid);border-color:var(--solid)}
+.btn.primary:hover{color:var(--on-solid);opacity:.9}
+.btn svg{width:16px;height:16px;flex:none}
+@media (max-width:640px){.hero-grid{grid-template-columns:1fr;gap:24px}.portrait{width:132px}}
+
+/* Quick read datasheet */
+.sheet{scroll-margin-top:72px;margin-top:44px;border:1px solid var(--solid);border-radius:8px;background:var(--surface);overflow:hidden}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:16px 22px;border-bottom:1px solid var(--solid);background:var(--solid)}
+.sheet-head h2{font-size:1.3rem;color:var(--on-solid)}
+.sheet-head span{font:500 .9rem/1.4 var(--f-body);font-stretch:var(--w-label);color:var(--on-solid-2)}
+.sheet dl{margin:0;display:grid;grid-template-columns:minmax(130px,200px) minmax(0,1fr)}
+.sheet dt,.sheet dd{margin:0;padding:13px 22px;border-bottom:1px solid var(--rule)}
+.sheet dt{font:650 .92rem/1.5 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3);padding-top:15px}
+.sheet dd{min-width:0}
+.sheet dt:nth-last-of-type(1),.sheet dd:nth-last-of-type(1){border-bottom:0}
+.sheet dd.note{color:var(--ink-2);font-style:italic}
+@media (max-width:560px){.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}.sheet dd{padding-top:4px}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.pull{margin:0;font:600 1.4rem/1.42 var(--f-display);font-stretch:104%;letter-spacing:-.012em;color:var(--ink);border-left:3px solid var(--gold);padding:4px 0 4px 22px;max-width:40rem}
+.pull cite{display:block;margin-top:10px;font:400 .85rem/1.4 var(--f-body);font-style:normal;color:var(--ink-3)}
+.strip{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:18px 18px 8px}
+.strip svg{display:block;width:100%;min-width:640px;height:auto}
+.strip-cap{font-size:.86rem;color:var(--ink-3);margin-top:10px}
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
+.toolbox h4{font:700 .98rem/1.4 var(--f-body);font-stretch:var(--w-label);color:var(--ink);margin-bottom:6px}
+.toolbox p{font-size:.95rem}
+
+/* Research tool */
+.tool{margin-top:36px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--surface);padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 40px}
+.tool-title{grid-column:1/-1;display:grid;gap:4px}
+.tool-title h3{font-size:1.2rem}
+.controls{display:grid;gap:22px;align-content:start}
+.control{display:grid;gap:8px}
+.control label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:.95rem}
+.control output{font:700 1rem var(--f-body);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.control input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.preset{font:600 .84rem/1 var(--f-body);font-variant-numeric:tabular-nums;padding:7px 10px;border-radius:999px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink-2);cursor:pointer}
+.preset:hover{border-color:var(--ink-3);color:var(--ink)}
+.preset[aria-pressed="true"]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.bars{display:grid;gap:18px;align-content:start}
+.bar-row{display:grid;gap:7px}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.bar-label b{font:700 .98rem var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:24px;display:flex;border-radius:3px;overflow:hidden;background:var(--wash);border:1px solid var(--rule)}
+.bar i{display:block;height:100%}
+.bar .mean{background:var(--bar-mean)}
+.bar .buf{background:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.result{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:14px;border-top:1px solid var(--rule)}
+.result strong{font:800 2.4rem/1 var(--f-display);font-stretch:var(--w-nameplate);letter-spacing:-.025em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.result span{color:var(--ink-2)}
+.fine{grid-column:1/-1;font-size:.84rem;color:var(--ink-3);line-height:1.55}
+.presets-label{font-weight:600;font-size:.95rem}
+.measured{font-weight:600;color:var(--accent-ink);font-size:.95rem}
+.worth{font-size:.92rem;color:var(--ink-2)}
+.worth b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:780px){.tool{grid-template-columns:1fr;padding:20px}}
+.questions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px;list-style:none;padding:0}
+.questions li{border-top:2px solid var(--accent);padding-top:12px;display:grid;gap:6px;align-content:start}
+.questions b{font:700 .95rem/1.3 var(--f-body);font-stretch:var(--w-label);color:var(--accent-ink)}
+.questions p{font-size:.95rem}
+
+/* Experience */
+.group-label{font:700 1rem/1.3 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3);margin:40px 0 4px}
+.group-label:first-of-type{margin-top:0}
+.role{display:grid;grid-template-columns:168px minmax(0,1fr);gap:6px 32px;padding-block:26px;border-top:1px solid var(--rule)}
+.when{font:600 .92rem/1.55 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.role-body{display:grid;gap:10px;min-width:0}
+.role-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.org{color:var(--ink-2)}
+.badge{font:700 .78rem/1 var(--f-body);color:var(--accent-ink);background:var(--accent-wash);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.role ul,.plain-list{margin:0;padding-left:1.1em;display:grid;gap:7px}
+.role li::marker,.plain-list li::marker{color:var(--ink-3)}
+.aside-note{font-size:.95rem;color:var(--ink);background:var(--gold-wash);border-radius:6px;padding:10px 14px}
+.small-roles{list-style:none;padding:0;margin:0;display:grid}
+.small-roles li{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:4px 32px;padding-block:14px;border-top:1px solid var(--rule);align-items:baseline}
+.small-roles .what{min-width:0}
+.small-roles .what span{display:block;font-size:.92rem;color:var(--ink-2)}
+@media (max-width:680px){
+  .role{grid-template-columns:1fr}
+  .small-roles li{grid-template-columns:minmax(0,1fr) auto}
+  .small-roles .when{grid-column:1/-1}
+}
+
+/* Projects */
+.project{display:grid;gap:18px;padding-block:44px;border-top:1px solid var(--rule)}
+.projects > .project:first-child{border-top:0;padding-top:0}
+.p-head{display:grid;gap:6px}
+.p-meta{font:600 .92rem/1.5 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.facts li{font:650 .86rem/1.3 var(--f-body);padding:6px 10px;border-radius:4px;background:var(--accent-wash);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.figs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.figs.wide{grid-template-columns:minmax(0,1fr)}
+.figs.lopsided{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}
+@media (max-width:640px){.figs.lopsided{grid-template-columns:1fr}.figs.lopsided figure:first-child{max-width:240px}}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+.zoom{display:block;padding:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface);cursor:zoom-in;line-height:0}
+.zoom img{width:100%}
+.zoom:hover{border-color:var(--ink-3)}
+figcaption{font-size:.85rem;color:var(--ink-3);line-height:1.5}
+details{border-top:1px solid var(--rule);padding-top:14px;max-width:44rem}
+summary{cursor:pointer;font-weight:600;color:var(--link);width:max-content;max-width:100%}
+summary:hover{color:var(--accent)}
+details[open] summary{margin-bottom:12px}
+details ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.tags{font:500 .9rem/1.6 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.weeks li{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;background:var(--surface);font-size:.86rem;line-height:1.45;display:grid;gap:2px;align-content:start}
+.weeks b{font:700 .84rem/1.3 var(--f-body);font-stretch:var(--w-label);color:var(--accent-ink)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.mini article{border:1px solid var(--rule);border-radius:8px;padding:18px 20px;background:var(--surface);display:grid;gap:8px;align-content:start}
+.mini h4{font-size:1.05rem}
+.mini p{font-size:.95rem;color:var(--ink-2)}
+
+/* GitHub */
+.repo-groups{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:8px}
+.repo-groups h4{font:700 .98rem/1.4 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3);margin-bottom:10px}
+.repo-groups ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.repo-groups a{font:650 .95rem/1.4 var(--f-body);word-break:break-word}
+.repo-groups li span{display:block;font-size:.9rem;color:var(--ink-2);line-height:1.5}
+
+/* Publications */
+.pub{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 28px;padding-block:24px;border-top:1px solid var(--rule)}
+.pub .yr{font:780 1.15rem/1.4 var(--f-display);font-stretch:var(--w-nameplate);color:var(--gold);font-variant-numeric:tabular-nums}
+.pub-body{display:grid;gap:8px;min-width:0;max-width:46rem}
+.pub h3{font-size:1.18rem}
+.venue{font-style:italic;color:var(--ink-2)}
+.authors{font-size:.92rem;color:var(--ink-2)}
+.authors b{color:var(--ink);font-weight:600}
+@media (max-width:600px){.pub{grid-template-columns:1fr}}
+
+/* Teaching & education */
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px 48px}
+.teach-card{display:grid;gap:10px;align-content:start}
+.course-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.course-list li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+.course-list b{font:700 .84rem var(--f-body);font-stretch:var(--w-label);color:var(--accent-ink);white-space:nowrap}
+.degree{display:grid;gap:6px;margin-bottom:28px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:10px}
+.stat{display:grid;gap:2px}
+.stat b{font:780 1.5rem/1.1 var(--f-display);font-stretch:var(--w-heading);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.84rem;color:var(--ink-3)}
+.grades-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px}
+.grades{width:100%;border-collapse:collapse;font-size:.93rem}
+.grades caption{text-align:left;font:700 .98rem/1.4 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3);padding-bottom:8px}
+.grades td{padding:8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.grades td:last-child{text-align:right;font-weight:700;color:var(--accent-ink);padding-left:12px;white-space:nowrap}
+
+/* Certificates */
+.cert-groups{display:grid;gap:36px}
+.cert-list{list-style:none;padding:0;margin:0}
+.cert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding-block:14px;border-top:1px solid var(--rule)}
+.cert .what{font-weight:500}
+.cert .who{display:block;font-size:.88rem;color:var(--ink-2);font-weight:400}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.view{font:650 .84rem/1 var(--f-body);padding:8px 11px;border:1px solid var(--rule-strong);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.view:hover{border-color:var(--ink-3);color:var(--ink)}
+@media (max-width:520px){.cert{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+
+/* Contact */
+.contact-card{display:grid;gap:18px;max-width:44rem}
+.email-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.email{font:650 1.2rem/1.3 var(--f-body);user-select:all;word-break:break-all;color:var(--ink)}
+.copied{font:600 .88rem var(--f-body);color:var(--accent-ink)}
+footer{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--ink-3);font-size:.86rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+/* Viewer */
+dialog.viewer{border:0;padding:0;width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:var(--surface);color:var(--ink);border-radius:8px;overflow:hidden}
+dialog.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog.viewer::backdrop{background:var(--backdrop)}
+.viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--rule)}
+.viewer-bar p{font-size:.92rem;color:var(--ink-2);min-width:0}
+.viewer-acts{display:flex;gap:8px;flex:none}
+.viewer-body{overflow:auto;background:var(--wash);display:grid;place-items:center;padding:12px}
+.viewer-body img{max-height:calc(100vh - 140px);width:auto;max-width:100%;border-radius:4px}
+
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohammad Huzaifa Ahmed Khan">
+<meta property="og:description" content="Electronics engineer from Karachi applying for a research master's in decentralized renewable energy systems.">
+<meta property="og:image" content="https://huzaifakhan958.github.io/assets/img/huzaifa.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2140'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23F7F7F5'%3EHK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">Huzaifa Khan</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#quick">Quick read</a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <img class="portrait" src="assets/img/huzaifa.jpg" alt="Portrait of Mohammad Huzaifa Ahmed Khan" width="560" height="700">
+      <div class="hero-text">
+        <p class="eyebrow">Electronics engineer · Karachi, Pakistan</p>
+        <h1>Mohammad Huzaifa Ahmed Khan</h1>
+        <p class="lead">I build and test the hardware and software that keep energy and industrial systems running. I am applying for a research master's in <strong>decentralized renewable energy systems</strong>.</p>
+        <p class="hero-sub">Research Assistant at Habib University. Before that, Research Officer at NUST, and two years in industry on solar, sustainability and automation projects.</p>
+        <div class="links">
+          <a class="btn primary" href="#contact">Contact me</a>
+          <a class="btn" href="assets/docs/Huzaifa-Khan-CV.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>CV (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/mohammad-huzaifa-ahmed-khan-ee/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/HuzaifaKhan958" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet" id="quick" role="region" aria-labelledby="quick-title">
+      <div class="sheet-head">
+        <h2 id="quick-title">Quick read</h2>
+        <span>For a busy reader · about 60 seconds</span>
+      </div>
+      <dl>
+        <dt>Looking for</dt>
+        <dd>A research master's, with scholarship, in decentralized renewable energy systems.</dd>
+        <dt>Research idea</dt>
+        <dd><a href="#research">Does Sharing Survive a Heat Wave?</a> How much shared, portable battery storage really saves for off-grid villages in Sindh when heat makes everyone's demand peak together. A pilot on data from 139 homes is already done.</dd>
+        <dt>Now</dt>
+        <dd><strong>Research Assistant, Habib University</strong> (Sep 2026 to present). I run the Feedback Control Systems, Introduction to Electrical Engineering and Engineering Workshop labs.</dd>
+        <dt>Before</dt>
+        <dd><strong>Research Officer, NUST</strong> (Nov 2025 to Sep 2026). Built a hardware-in-the-loop test bench for a PLC migration and a DAQ-based acoustic test system, both in MATLAB.</dd>
+        <dt>Why the switch</dt>
+        <dd>I left a secure, well-paid job at Pakistan State Oil in 2025 to come back to research. <a href="#about">The short story</a>.</dd>
+        <dt>Industry</dt>
+        <dd>Solar at Gatron (built 1.3 MW, monitored about 11 MW across nine sites), ESG and water reuse at Pakistan State Oil, computer vision at The Disrupt Labs, and automation projects for two pharmaceutical plants.</dd>
+        <dt>Publications</dt>
+        <dd>Two co-authored papers: <em>Scientific Reports</em> (2024) and <em>Engineering Proceedings</em> (2022). <a href="#publications">Details</a>.</dd>
+        <dt>Degree</dt>
+        <dd>B.E. Electronic Engineering, NED University, 2023. CGPA <span class="num">3.69 / 4.00</span>. Final-year project graded A+ and funded with <span class="num">PKR 278,000</span> from two national programmes.</dd>
+        <dt>Toolbox</dt>
+        <dd>MATLAB, Python, C, PLCs (Schneider M580, Siemens S7-300), Modbus TCP, Profibus, MQTT, SQL, DAQ hardware, OpenCV, PVsyst.</dd>
+        <dt>Operating range</dt>
+        <dd class="note">Tested in Karachi summers above 40 °C. That heat is a big part of why I care about storage and cooling.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2>From industry back to the lab</h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>I studied electronic engineering at NED University in Karachi and graduated in 2023. My final-year team built a LiDAR trolley that maps buildings in 3D, and won two grants to do it. Before graduating I had co-authored a paper on why power grids black out and started work as a computer vision engineer.</p>
+          <p>Then came two years in industry. At Gatron I managed a 1.3 MW solar installation and looked after the group's solar sites day to day. At Pakistan State Oil, Pakistan's largest energy company, I ran ESG awareness sessions and led a project that reuses ablution water at the head office.</p>
+          <p>PSO was a secure, well-paid job at a large state-owned company. In late 2025 I left it for a research post at NUST, and in 2026 I moved to Habib University as a research assistant, where I now teach labs and support student research.</p>
+          <p>The reason is simple. The work I enjoyed most was always the part where I had to find out why something behaved the way it did: a factory power factor that fell from 0.92 to 0.67 after solar was added, a filling machine with no surviving drawings, a fabric defect that plain thresholding could not see. I want to do that full time, on the problem I care about most, which is reliable and affordable electricity for the people who are still left out.</p>
+        </div>
+        <blockquote class="pull">
+          In industry I learned how to make things work. I came back to research to learn how to prove why they work, and how well they will hold up somewhere else.
+          <cite>Why I left Pakistan State Oil for a research job</cite>
+        </blockquote>
+        <figure>
+          <div class="strip" role="img" aria-label="Timeline: NED University 2019 to 2023; The Disrupt Labs Sep 2022 to Oct 2023; Gatron Nov 2023 to Dec 2024; Pakistan State Oil Jan to Nov 2025; NUST Nov 2025 to Sep 2026; Habib University from Sep 2026; Unisons project work Jan to Jul 2026.">
+            <svg id="career" viewBox="0 0 760 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          </div>
+          <figcaption class="strip-cap">Where my time has gone since 2019, drawn to scale. The gold line marks the move from industry back to research. On a phone, scroll the chart sideways.</figcaption>
+        </figure>
+        <div class="toolbox">
+          <div><h4>Energy &amp; power</h4><p>Solar project management, PVsyst, I-RECs and carbon credits, power factor and PV–genset integration, LEAP energy modelling</p></div>
+          <div><h4>Control &amp; automation</h4><p>Schneider M580, Siemens S7-300 and TIA Portal, Schneider Lexium 32M servo drives, HMI/SCADA, Modbus TCP, Profibus, RS-485, MQTT</p></div>
+          <div><h4>Measurement &amp; signals</h4><p>ADLINK DAQ-2005, MATLAB GUIs, FFT and spectral analysis, LabVIEW, Simulink, Proteus</p></div>
+          <div><h4>Software</h4><p>Python, C/C++, MATLAB, SQL, OpenCV, TensorFlow, ROS, Linux, AWS basics, AutoCAD Electrical, Revit</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What I want to research</p>
+        <h2>Does Sharing Survive a Heat Wave?</h2>
+        <p>My proposed master's thesis: how demand correlation sets the value of pooled battery storage for off-grid settlements in Sindh, Pakistan.</p>
+      </div>
+      <div class="prose">
+        <p>Rural Sindh is one of the hardest places to deliver electricity. Households live in small clusters separated by farmland, summers pass 45 °C, and floods keep destroying infrastructure. The 2022 floods alone caused more than US$30 billion in damage and losses, close to 70% of it in Sindh. Solar home systems make every family buy a battery big enough for its own hottest night. Wired DC nano-grids let neighbours share, but in scattered villages the cable cost grows with distance and every metre is exposed to floods.</p>
+        <p>I study a third option that shares storage without wires: the <strong>Energy-Matka</strong>, a portable 384 Wh LiFePO<sub>4</sub> battery named after the clay water pot found in almost every Sindhi home. Families charge it at a community solar hub and swap it like an LPG cylinder. Sharing lets a village own less storage, but only if households do not all need it on the same night, and on the hottest nights every family runs its fan. So the question is how much sharing saves, and how much of that survives the heat.</p>
+        <p><strong>I have already tested this on real data.</strong> No open dataset covers off-grid Sindh, so I used eMARC: 6.8 million 15-minute readings from 139 homes in Uttar Pradesh and Maharashtra, India, matched with ERA5 weather. In Uttar Pradesh, the correlation ρ rose from 0.04 in the cool season to 0.22 in the hot season, and the storage saved by pooling fell from 25% to 15%. Sharing weakens in the heat, but it does not collapse.</p>
+      </div>
+
+      <div class="tool" id="matka-tool">
+        <div class="tool-title">
+          <p class="eyebrow">Try it</p>
+          <h3>How much storage does sharing save?</h3>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label for="m-n">Households in the cluster <output id="m-n-out" for="m-n">12</output></label>
+            <input type="range" id="m-n" min="6" max="15" step="1" value="12">
+          </div>
+          <div class="control">
+            <label for="m-rho">How closely their demand moves together, ρ <output id="m-rho-out" for="m-rho">0.22</output></label>
+            <input type="range" id="m-rho" min="0" max="1" step="0.01" value="0.22">
+          </div>
+          <div class="control">
+            <label for="m-cv">How much one home's demand swings night to night <output id="m-cv-out" for="m-cv">30%</output></label>
+            <input type="range" id="m-cv" min="0.2" max="0.45" step="0.01" value="0.3">
+          </div>
+          <div class="control">
+            <p class="presets-label">Load a case</p>
+            <div class="presets" role="group" aria-label="Example cases">
+              <button type="button" class="preset" data-rho="0" data-cv="0.3" aria-pressed="false">Independent (theory)</button>
+              <button type="button" class="preset" data-rho="0.04" data-cv="0.42" data-measured="25%" data-season="cool season" aria-pressed="false">Pilot: cool season</button>
+              <button type="button" class="preset" data-rho="0.22" data-cv="0.3" data-measured="15%" data-season="hot season" aria-pressed="true">Pilot: hot season</button>
+              <button type="button" class="preset" data-rho="0.6" data-cv="0.3" aria-pressed="false">Strongly correlated (theory)</button>
+            </div>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-label"><span>Every house sized on its own</span><b id="m-ind">5,377 Wh</b></div>
+            <div class="bar"><i class="mean" id="m-ind-mean" style="width:66.95%"></i><i class="buf" id="m-ind-buf" style="width:33.05%"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>One shared pool of matkas</span><b id="m-pool">4,548 Wh</b></div>
+            <div class="bar"><i class="mean" id="m-pool-mean" style="width:66.95%"></i><i class="buf" id="m-pool-buf" style="width:17.64%"></i></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--bar-mean)"></i>Average night's demand</span><span><i style="background:var(--gold)"></i>Safety buffer for a bad night</span></div>
+          <div class="result" aria-live="polite"><strong id="m-save">15.4%</strong><span>less storage to buy, carry and replace</span></div>
+          <p class="measured" id="m-measured">Measured in my pilot for the Uttar Pradesh hot season: 15%.</p>
+          <p class="worth">Worth about <b id="m-usd">US$17</b> per household at US$250 per installed kWh. Carrying the matkas has to cost less than that over a battery's life, which is what my third question tests.</p>
+        </div>
+        <p class="fine">Theory assumes an average of 300 Wh per home per night, storage for the 95th-percentile night, and storage that can be shared freely, so it gives an upper bound. Pooled storage follows Eppen (1979): S = Nμ + 1.645σ√(N(1 + (N−1)ρ)), with σ set by the night-to-night swing. Pilot values are medians over 400 random twelve-home clusters from my analysis of the eMARC data. The 2020 hot season fell in India's COVID-19 lockdown.</p>
+      </div>
+
+      <ul class="questions">
+        <li><b>Question 1 · correlation and heat</b><p>In hot, low-income homes, how strongly does nightly demand move together, and how much of that comes from heat rather than shared events like exams and festivals?</p></li>
+        <li><b>Question 2 · pooling</b><p>How much storage and solar does a fleet of whole, daily-swapped matkas save across that range of ρ, and how does 1.5–2 °C of warming change it?</p></li>
+        <li><b>Question 3 · carry or wire</b><p>Once carrying time is counted, does carried shared storage ever cost less over its life than individual batteries or a ±60 V DC nano-grid, and beyond what house spacing?</p></li>
+      </ul>
+      <div class="prose" style="margin-top:32px">
+        <p class="muted">Methods: the thesis is computational and runs on a laptop. A common-shock model splits the correlation into heat, calendar and household parts. A Monte Carlo model simulates 25 years of ERA5 weather for Dadu and Khairpur with whole 384 Wh units. A lifecycle cost model compares carried, individual and wired options using house spacing from satellite building footprints, flood records and local wages. Planned length: seven months.</p>
+        <div class="links"><a class="btn" href="assets/docs/Huzaifa-Khan-Research-Proposal.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Read the full proposal (PDF, 3 pages)</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I have worked</h2>
+        <p>Research and teaching first, because that is where I am heading. Industry roles follow, newest first.</p>
+      </div>
+
+      <h3 class="group-label">Research &amp; teaching</h3>
+      <article class="role">
+        <p class="when">Sep 2026 – present</p>
+        <div class="role-body">
+          <div class="role-head"><h3>Research Assistant</h3><span class="badge">Current</span></div>
+          <p class="org">Habib University, Karachi</p>
+          <ul>
+            <li>Run three undergraduate labs: Feedback Control Systems, Introduction to Electrical Engineering, and Engineering Workshop.</li>
+            <li>Write and revise experiment manuals, and support faculty in classes, tutorials and lab sessions.</li>
+            <li>Grade lab work, hold consultation hours, report student performance to faculty, and support undergraduate research projects.</li>
+          </ul>
+          <p class="aside-note">I took Feedback Control Systems at NED and got an A. Now I run its lab for someone else's students.</p>
+        </div>
+      </article>
+      <article class="role">
+        <p class="when">Nov 2025 – Sep 2026</p>
+        <div class="role-body">
+          <div class="role-head"><h3>Research Officer</h3><span class="badge">Research</span></div>
+          <p class="org">National University of Sciences &amp; Technology (NUST), Karachi campus</p>
+          <ul>
+            <li>Built a hardware-in-the-loop test bench in MATLAB that proves a replacement PLC behaves like the legacy one in an Air Independent Propulsion (AIP) system, before it goes near the plant. <a href="#p-aip">Project</a></li>
+            <li>Designed control logic for the AIP system on a Schneider M580 PLC.</li>
+            <li>Built a MATLAB and ADLINK DAQ-2005 test system for an underwater acoustic target: signal generation, recording and spectral review. <a href="#p-fat">Project</a></li>
+          </ul>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-nust.jpg" data-view data-caption="Experience certificate: Research Officer, Power Systems Research Lab, NUST (5 November 2025 to 30 September 2026)">View experience letter</a></div>
+        </div>
+      </article>
+
+      <h3 class="group-label">Industry</h3>
+      <article class="role">
+        <p class="when">Jan 2025 – Nov 2025</p>
+        <div class="role-body">
+          <div class="role-head"><h3>Project Engineer</h3></div>
+          <p class="org">Pakistan State Oil (PSO), head office, Karachi</p>
+          <ul>
+            <li>Ran monthly ESG (environmental, social and governance) awareness sessions across departments to build understanding of ESG principles.</li>
+            <li>Led an ablution-water reuse system at the head office, cutting fresh-water use and supplying the green plantation drive.</li>
+          </ul>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-pso.jpg" data-view data-caption="Service certificate from Pakistan State Oil (20 January to 5 November 2025)">View service certificate</a></div>
+        </div>
+      </article>
+      <article class="role">
+        <p class="when">Nov 2023 – Dec 2024</p>
+        <div class="role-body">
+          <div class="role-head"><h3>Assistant Manager</h3></div>
+          <p class="org">Gatron (Industries) Limited, G&amp;T Group · Development Engineer, Utilities</p>
+          <ul>
+            <li>Managed phase 3 of the Gatron Hub solar plant with Reon Energy: 1.3 MW that took the site to 2.8 MW and about 2.13 GWh a year. Reviewed the design package, ran execution and coordinated payments.</li>
+            <li>Monitored the group's solar fleet (nine sites, about 11 MW) from monthly performance reports and iSolarCloud, and managed twice-yearly O&amp;M payments.</li>
+            <li>Cut the consumables budget of the Novatex Landhi solar project from PKR 27.2 million to PKR 20.3 million, about 25%, through BOQ review and negotiation.</li>
+            <li>Traced a plant power-factor drop from 0.92 to 0.67 to solar inverters fixed at unity power factor, and worked with Reon and the power house team on the fix and on PV–genset synchronisation.</li>
+            <li>Worked with Reon to earn I-RECs from the solar plants: about 19,000 certificates for Gatron, worth an estimated US$15,000 a year. Assessed carbon credits for a washing line that processes a billion bottles a year.</li>
+            <li>Led a machine-to-SAP integration with SAP Plant Connectivity, sending machine data straight into the PP, PM and QM modules and removing manual entry.</li>
+          </ul>
+          <p class="aside-note">On one site inspection I found about 77 solar panels damaged by gunfire. The monitoring dashboard had not shown it. Since then I always walk the rows.</p>
+        </div>
+      </article>
+      <article class="role">
+        <p class="when">Sep 2022 – Oct 2023</p>
+        <div class="role-body">
+          <div class="role-head"><h3>Computer Vision Engineer</h3></div>
+          <p class="org">The Disrupt Labs, Karachi</p>
+          <ul>
+            <li>Built a fabric defect detection pipeline for Younis Textile Mills with classical vision methods. <a href="#p-fabric">Project</a></li>
+            <li>Worked on AI projects for textile and pharmaceutical manufacturing clients.</li>
+            <li>Saw that interns were getting lost in scattered online material, proposed a structured course to the CEO, Umair Arif, and wrote it: 12 weeks, 95 notebooks. <a href="#p-course">Course</a></li>
+          </ul>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-disrupt-labs.jpg" data-view data-caption="Experience letter from Muhammad Umair Arif, CEO, Disrupt Labs (26 November 2023)">View experience letter</a></div>
+        </div>
+      </article>
+
+      <h3 class="group-label">Fellowship, internships &amp; service</h3>
+      <ul class="small-roles">
+        <li><span class="when">Jul – Oct 2022</span><span class="what"><strong>Amal Career-Prep Fellowship</strong><span>Selected from over 4,500 applicants. 150 hours of training in communication, leadership and problem-solving; supported by Stanford University, PepsiCo and Acumen.</span></span><a class="view" href="assets/proof/amal-fellowship.jpg" data-view data-caption="Amal Career-Prep Fellowship, batch 242 (July to October 2022)">View</a></li>
+        <li><span class="when">Jun – Sep 2023</span><span class="what"><strong>Intern, Rapid Support</strong><span>RapidCompute, Cyber Internet Services (Cybernet), Karachi.</span></span><span></span></li>
+        <li><span class="when">Jun 2023</span><span class="what"><strong>Community service volunteer</strong><span>Dar-ul-Sukun, Karachi. Two weeks caring for children and adults with physical and intellectual disabilities.</span></span><span></span></li>
+        <li><span class="when">Apr 2022</span><span class="what"><strong>Intern, Maintenance &amp; Services Division</strong><span>Peoples Steel Mills, Karachi. Two weeks of industrial training.</span></span><a class="view" href="assets/proof/letter-peoples-steel.jpg" data-view data-caption="Internship letter, Peoples Steel Mills Ltd. (22 April 2022)">View</a></li>
+        <li><span class="when">Early 2022</span><span class="what"><strong>Virtual intern, Power Systems &amp; IIoT</strong><span>ZIMCO International Corporation, Karachi. Six weeks.</span></span><a class="view" href="assets/proof/letter-zimco.jpg" data-view data-caption="Internship letter, ZIMCO International Corp. (22 January 2022)">View</a></li>
+        <li><span class="when">Dec 2021 – Jan 2022</span><span class="what"><strong>Virtual intern, IIoT &amp; Industry 4.0</strong><span>Mindstorm Engineering. Four weeks of hands-on work with PLC, HMI, SCADA, MQTT brokers, Node-RED and cloud platforms.</span></span><a class="view" href="assets/proof/letter-mindstorm.jpg" data-view data-caption="Internship letter, Mindstorm Engineering (6 February 2022)">View</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Projects</p>
+        <h2>Selected projects</h2>
+        <p>Each starts with the problem and what I did. Open "How it works" for the technical detail. Click any image to enlarge it.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project" id="p-aip">
+          <div class="p-head">
+            <p class="p-meta">NUST · 2026 · Research Officer</p>
+            <h3>A test bench that pretends to be a propulsion plant</h3>
+          </div>
+          <p class="col">An Air Independent Propulsion system was moving from its legacy PLC to a new one. You cannot test a propulsion controller on the propulsion plant, so I built a hardware-in-the-loop bench in MATLAB that feeds the real PLC simulated sensor values, steps it through complete operating sequences, and records everything it does.</p>
+          <ul class="facts"><li>≈ 500 I/O signals simulated</li><li>≈ 1,190-step test sequence</li><li>Fault injection</li><li>8 control loops compared</li></ul>
+          <div class="figs wide">
+            <figure>
+              <a class="zoom" href="assets/img/aip-test-bench.jpg" data-view data-caption="Original field system (top) and the hardware-in-the-loop test bench (bottom)."><img src="assets/img/aip-test-bench.jpg" alt="Block diagram comparing the original field system with sensors, PLC I/O modules and actuators, to the test bench where MATLAB writes simulated values to the PLC CPU and logs its outputs" width="1600" height="1107" loading="lazy"></a>
+              <figcaption>Top: the real system. Bottom: my bench. MATLAB writes synthetic ADC values straight into the PLC CPU, skipping the I/O modules, and logs what the CPU decides.</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>MATLAB talks to the nominal and safety PLCs over Modbus TCP. Work runs on timers, so the operator GUI stays responsive during a test.</li>
+              <li>An Excel workbook I built describes every signal: rack and channel, physical range (bar, °C, %), the 4–20 mA to ADC scaling, and its value at each step. About 500 signals in total: 187 digital inputs, 152 analog inputs, 146 digital outputs and 16 analog outputs.</li>
+              <li>The bench walks through full sequences, from filling the utilities through start-up, pressurisation and power runs to normal and emergency shutdown, and writes feedback back to the PLC so its logic sees a believable plant.</li>
+              <li>From the GUI an operator can inject faults such as high pump temperature, low suction pressure or low tank level. The bench then jumps to the matching shutdown sequence and logs how the PLC responds.</li>
+              <li>Validation: the same 52-minute sequence was run against a reference recording, the legacy PLC and the replacement PLC, and eight regulation loops (pressures, temperatures, levels and flows) were compared set point by set point.</li>
+            </ul>
+          </details>
+          <p class="tags">MATLAB · Modbus TCP · Schneider M580 · hardware-in-the-loop · control loop validation</p>
+        </article>
+
+        <article class="project" id="p-fat">
+          <div class="p-head">
+            <p class="p-meta">NUST · 2026 · Research Officer</p>
+            <h3>Acoustic target test system</h3>
+          </div>
+          <p class="col">A factory acceptance test (FAT) station for an underwater acoustic target, written in MATLAB around an ADLINK DAQ-2005 card. It generates the test signal, records what comes back, and lets an engineer inspect any part of a recording in time and frequency.</p>
+          <ul class="facts"><li>250 kS/s sampling</li><li>30 kHz pulse bursts</li><li>FFT review to 40 kHz</li><li>Gain 0–42 dB in 6 dB steps</li></ul>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>Target electric test: generates a 30 kHz sine burst with a rectangular or trapezoidal envelope (0.1–2 V, 30–120 ms pulses repeating every 0.5–4 s), and records the filter output, target echo and source channels.</li>
+              <li>Signal monitor and record: logs the audio and 30 kHz channels and sets the receiver's hardware gain through the card's digital I/O lines (30 kHz path 0–42 dB in 6 dB steps, audio path 0–30 dB in 10 dB steps).</li>
+              <li>Review: choose a start time and window length from any recording and see the waveform beside a Hann-windowed, block-averaged FFT spectrum.</li>
+              <li>Written for the test PC's MATLAB R2013 and its legacy DAQ toolbox. The launcher scales itself to fit a 1366 × 768 screen.</li>
+            </ul>
+          </details>
+          <p class="tags">MATLAB · ADLINK DAQ-2005 · signal processing · test automation</p>
+        </article>
+
+        <article class="project" id="p-scms">
+          <div class="p-head">
+            <p class="p-meta">Unisons Automation &amp; Engineering, for HIGH-Q Pharmaceuticals · Jan – Mar 2026 · lead engineer</p>
+            <h3>A stability chamber record a regulator can trust</h3>
+          </div>
+          <p class="col">Drug makers must prove that stability samples stayed at 30 °C / 65% RH or 40 °C / 75% RH for the whole study. HIGH-Q kept that proof in logbooks. I led the replacement for five chambers, from the PLC up to the web dashboard, built to the US FDA's CFR 21 Part 11 rules for electronic records. Unisons is an automation startup founded by a former NUST colleague; I did this as project work.</p>
+          <ul class="facts"><li>5 chambers</li><li>1 s resolution</li><li>≤ 15 min worst-case gap</li><li>≥ 99.9% completeness target</li></ul>
+          <div class="figs">
+            <figure>
+              <a class="zoom" href="assets/img/scms-overview.jpg" data-view data-caption="HMI overview: live temperature and humidity for all five chambers."><img src="assets/img/scms-overview.jpg" alt="HMI screen showing five stability chambers with live temperature and humidity readings" width="798" height="482" loading="lazy"></a>
+              <figcaption>Live HMI overview of all five chambers.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="assets/img/scms-architecture.jpg" data-view data-caption="System architecture: field layer, PLC and HMI, dual data paths, SQL Server, dashboard and audit trail."><img src="assets/img/scms-architecture.jpg" alt="Architecture diagram of the stability chamber monitoring system" width="1500" height="1050" loading="lazy"></a>
+              <figcaption>Architecture: two independent paths from the chambers to one database.</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>Field layer: chamber controllers on an RS-485 bus polled by a Siemens S7-300 PLC. A touchscreen HMI shows live values and alarms, and a GSM module sends an SMS the moment a chamber leaves its limits.</li>
+              <li>Two data paths: a Python service subscribes over MQTT and writes to SQL Server every second, and the HMI pushes a file over FTP every 15 minutes. If the first path fails, the gap is at most 15 minutes and it is visible, never silent.</li>
+              <li>Role-based web dashboard: administrators set sampling, thresholds, active chambers and users. Every user can generate four PDF reports for any date range: data, alarm events, operations and door events.</li>
+              <li>Audit trail: each settings change is stored as old value, new value, user and timestamp. That is what "record integrity" means in practice, and it has to be designed into the database from the start.</li>
+              <li>Contributed to the formal validation package: URS, DS, IQ, OQ and PQ. PQ acceptance includes ≥ 99.9% of expected readings per chamber per day and byte-identical report regeneration.</li>
+            </ul>
+            <figure style="margin-top:16px">
+              <a class="zoom" href="assets/img/scms-audit.jpg" data-view data-caption="Operational log: every action is attributed to a user and timestamped."><img src="assets/img/scms-audit.jpg" alt="Operational log table with date, time, user name and action" width="797" height="478" loading="lazy"></a>
+              <figcaption>The audit trail in practice.</figcaption>
+            </figure>
+          </details>
+          <p class="tags">Siemens S7-300 · RS-485 · MQTT · Python · SQL Server · web dashboard · GMP validation</p>
+        </article>
+
+        <article class="project" id="p-pfs">
+          <div class="p-head">
+            <p class="p-meta">Unisons Automation &amp; Engineering, for Sami Pharma · Apr – Jul 2026 · controls &amp; servo lead</p>
+            <h3>Eight servo axes, no drawings</h3>
+          </div>
+          <p class="col">A Groninger pre-filled syringe filling machine had obsolete servo drives and faulty remote I/O, and none of its original design data survived. We kept the Siemens PLC and replaced the drives on all eight axes. With no OEM data, I rebuilt the motion parameters by measuring the machine.</p>
+          <ul class="facts"><li>8 synchronised axes</li><li>0.1–1.3 mL fill range</li><li>±1% fill tolerance</li><li>Profibus at 1.5 Mb/s</li></ul>
+          <div class="figs">
+            <figure>
+              <a class="zoom" href="assets/img/pfs-machine.jpg" data-view data-caption="The Groninger pre-filled syringe filling machine at Sami Pharma, back in service."><img src="assets/img/pfs-machine.jpg" alt="Pharmaceutical syringe filling machine inside a clean room enclosure with an HMI panel" width="1400" height="789" loading="lazy"></a>
+              <figcaption>The machine back in production.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="assets/img/pfs-drives.jpg" data-view data-caption="Schneider Lexium 32M servo drives that replaced the obsolete Siemens units."><img src="assets/img/pfs-drives.jpg" alt="Row of Schneider Lexium 32M servo drives in an electrical cabinet" width="1400" height="1050" loading="lazy"></a>
+              <figcaption>New Schneider Lexium 32M drives, one per axis.</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>The eight axes: main drive, filling needle, rotary index, inserting rod, nest X, nest Y, stopper lock and inserting tube. A timing error on any one of them desynchronises the whole fill-and-stopper cycle.</li>
+              <li>Replaced the obsolete Siemens drives with Schneider Lexium 32M units and integrated them with the existing Siemens S7-300, so the PLC saw the same behaviour as before.</li>
+              <li>Rebuilt gearing ratios, encoder scaling, homing offsets and velocity and acceleration profiles from the old drives' residual settings, direct measurement on the machine, and repeated tuning runs.</li>
+              <li>Replaced the faulty remote I/O on the existing Profibus network instead of re-platforming, which would have forced a full pharmaceutical re-qualification.</li>
+              <li>Wrote the recipe logic that turns a target fill volume in mL into a needle-axis motion profile at different machine speeds.</li>
+              <li>Open item: we did not validate the machine at its original maximum OEM speed. That needs mechanical data we did not have.</li>
+            </ul>
+            <div class="figs" style="margin-top:16px">
+              <figure>
+                <a class="zoom" href="assets/img/pfs-architecture.jpg" data-view data-caption="Control architecture before and after the retrofit."><img src="assets/img/pfs-architecture.jpg" alt="Diagram of control architecture before and after the retrofit" width="1400" height="900" loading="lazy"></a>
+                <figcaption>Control architecture before and after.</figcaption>
+              </figure>
+              <figure>
+                <a class="zoom" href="assets/img/pfs-axes.jpg" data-view data-caption="HMI axis position screen used during commissioning, showing all eight axes with jog and teach controls."><img src="assets/img/pfs-axes.jpg" alt="HMI screen listing current positions for eight axes with jog controls" width="1400" height="1050" loading="lazy"></a>
+                <figcaption>Axis position screen during commissioning.</figcaption>
+              </figure>
+            </div>
+          </details>
+          <p class="tags">servo motion control · Schneider Lexium 32M · Siemens S7-300 · Profibus · reverse engineering</p>
+        </article>
+
+        <article class="project" id="p-fyp">
+          <div class="p-head">
+            <p class="p-meta">NED University · final-year project · Aug 2022 – Jul 2023 · grade A+</p>
+            <h3>A LiDAR trolley that maps buildings</h3>
+          </div>
+          <p class="col">Commercial indoor mapping trolleys use expensive 3D scanners. Our team of four built a cost-effective one from three 2D Hokuyo laser scanners, then turned its scans into georeferenced 3D point clouds and a building model. The project won funding from two national programmes.</p>
+          <ul class="facts"><li>PKR 78,000 · NGIRI</li><li>PKR 200,000 · PIDC</li><li>50 × 40 m² surveyed</li><li>≈ 15 min to scan</li></ul>
+          <div class="figs lopsided">
+            <figure>
+              <a class="zoom" href="assets/img/fyp-trolley.jpg" data-view data-caption="The finished trolley with its laser scanner box, cameras and laptop."><img src="assets/img/fyp-trolley.jpg" alt="Mapping trolley with scanner box, cameras and laptop on top" width="393" height="704" loading="lazy"></a>
+              <figcaption>The finished trolley.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="assets/img/fyp-pointcloud.jpg" data-view data-caption="Georeferenced 3D point cloud of a university corridor, in latitude, longitude and altitude."><img src="assets/img/fyp-pointcloud.jpg" alt="3D point cloud of a corridor plotted against latitude, longitude and altitude" width="875" height="505" loading="lazy"></a>
+              <figcaption>Georeferenced point cloud of a corridor at NED.</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>A horizontal scanner drives 2D SLAM for the trolley's pose. Vertical scans are transformed into the horizontal scanner's frame in MATLAB and stacked into a 3D point cloud.</li>
+              <li>The cloud is georeferenced to latitude and longitude using GPS markers on a nearby road and the measured offset to the surveyed path.</li>
+              <li>The team built a 2D floor plan and 3D model in Autodesk Revit from the cloud, a URDF model for ROS, and an Android app to view results.</li>
+              <li>My part: fabricating the trolley hardware, integrating the electronics board, and collecting the survey data.</li>
+              <li>Supervisor: Dr. Riaz un Nabi Jafri, Department of Electronic Engineering.</li>
+            </ul>
+          </details>
+          <p class="tags">LiDAR · SLAM · MATLAB · ROS · Revit · Android</p>
+        </article>
+
+        <article class="project" id="p-fabric">
+          <div class="p-head">
+            <p class="p-meta">The Disrupt Labs, for Younis Textile Mills · 2022 – 2023</p>
+            <h3>Finding defects in woven fabric</h3>
+          </div>
+          <p class="col">Textile inspectors find defects by eye. I catalogued 33 real defect samples, about two dozen defect types, and built classical vision pipelines to find them in 8K images of woven fabric.</p>
+          <ul class="facts"><li>33 defect samples</li><li>≈ 24 defect types</li><li>0.64 s per 8K frame</li></ul>
+          <div class="figs wide">
+            <figure>
+              <a class="zoom" href="assets/img/fabric-gabor.jpg" data-view data-caption="Open-crack defect: original image, Gabor filter response, and Gabor plus threshold."><img src="assets/img/fabric-gabor.jpg" alt="Three strips: a fabric image with an open crack, its Gabor filter response, and the thresholded result" width="1400" height="647" loading="lazy"></a>
+              <figcaption>An open-crack defect: the original strip, the Gabor filter response, and the thresholded result.</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <ul>
+              <li>Sorted every defect by shape (vertical or horizontal line, circle, corner, shade change) and by whether it can be mended, then chose a method for each group.</li>
+              <li>Line defects: CLAHE, Gaussian blur, Otsu threshold, then Hough lines. Stains and holes: Hough circles. Selvedge and corner defects: template matching.</li>
+              <li>Compared a morphological pipeline (Otsu threshold plus closing) with a Gabor-filter pipeline across all samples.</li>
+              <li>Benchmarked on 8K frames: the line pipeline took 1.07 s on a 7th-generation Core i5 and 0.64 s on a Ryzen 5 3600. Template matching took about 30 ms.</li>
+            </ul>
+          </details>
+          <p class="tags">Python · OpenCV · image processing</p>
+        </article>
+
+        <article class="project" id="p-course">
+          <div class="p-head">
+            <p class="p-meta">The Disrupt Labs · 2023 · on GitHub</p>
+            <h3>A computer vision course for beginners</h3>
+          </div>
+          <p class="col">Interns at The Disrupt Labs kept getting lost in scattered online tutorials. I discussed it with the CEO, Umair Arif, and wrote a structured course: twelve weeks and 95 Jupyter notebooks, from Python basics to deep-learning models. <a href="https://github.com/HuzaifaKhan958/Open-CV-Course-For-Beginners" target="_blank" rel="noopener">See it on GitHub</a>.</p>
+          <ol class="weeks" aria-label="Course outline by week">
+            <li><b>Week 1</b>Python and NumPy</li>
+            <li><b>Week 2</b>OpenCV basics, drawing, video, ROIs</li>
+            <li><b>Week 3</b>Filtering, colour spaces, edges</li>
+            <li><b>Week 4</b>Morphology, Haar cascades, histograms</li>
+            <li><b>Week 5</b>Transforms, contours, background subtraction</li>
+            <li><b>Week 6</b>Mini apps: virtual pen, invisibility cloak, air drum</li>
+            <li><b>Week 7</b>Template matching, GrabCut, watershed, Hough</li>
+            <li><b>Week 8</b>Corners, features, matching, panoramas</li>
+            <li><b>Week 9</b>HOG + SVM, hand-sign classification</li>
+            <li><b>Week 10</b>Tracking, optical flow, video stabilisation</li>
+            <li><b>Week 11</b>SSD, YOLO, Mask R-CNN, pose, super-resolution</li>
+            <li><b>Week 12</b>Image colourisation, neural style transfer</li>
+          </ol>
+          <p class="tags">teaching · Python · OpenCV · deep learning</p>
+        </article>
+      </div>
+
+      <div class="mini" style="margin-top:8px">
+        <article>
+          <p class="p-meta">NED University · 2022</p>
+          <h4>An artificial neuron in C</h4>
+          <p>Wrote a perceptron from scratch in C and trained it on a two-input AND gate with the error-correction rule (bias −0.2, learning rate 0.1, step activation). It converged in two iterations.</p>
+        </article>
+        <article>
+          <p class="p-meta">Self-study · 2023</p>
+          <h4>Chest X-ray classification</h4>
+          <p>Transfer learning with InceptionV3 to separate cardiomegaly from normal chest X-rays in a subset of the NIH CXR8 dataset, with ROC analysis and a tunable decision threshold. <a href="https://github.com/HuzaifaKhan958/NIH-CXR8-Classification" target="_blank" rel="noopener">Code</a></p>
+        </article>
+      </div>
+
+      <div style="margin-top:56px">
+        <div class="section-head" style="margin-bottom:20px">
+          <h3>More on GitHub</h3>
+          <p>All 21 public repositories, grouped. Most are from 2023, when I was teaching myself computer vision and web development.</p>
+        </div>
+        <div class="repo-groups">
+          <div>
+            <h4>Teaching</h4>
+            <ul>
+              <li><a href="https://github.com/HuzaifaKhan958/Open-CV-Course-For-Beginners" target="_blank" rel="noopener">Open-CV-Course-For-Beginners</a><span>The 12-week course above, 95 notebooks.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/open_cv_beginners" target="_blank" rel="noopener">open_cv_beginners</a><span>My own first OpenCV exercises, ending in face recognition with Haar cascades.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Detection &amp; tracking (YOLOv8)</h4>
+            <ul>
+              <li><a href="https://github.com/HuzaifaKhan958/car_counter_yolov8_pycharm" target="_blank" rel="noopener">car_counter_yolov8_pycharm</a><span>Counts vehicles crossing a line: YOLOv8 with the SORT tracker and a region mask.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/people_counter_yolov8_pycharm" target="_blank" rel="noopener">people_counter_yolov8_pycharm</a><span>Counts people going up and down escalators, same approach.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/yolov8-car-counter" target="_blank" rel="noopener">yolov8-car-counter</a><span>Vehicle tracking with YOLOv8x and ByteTrack.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/yolov8-person-detection" target="_blank" rel="noopener">yolov8-person-detection</a><span>Real-time person detection from a webcam with custom-trained weights.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/yolo-v8" target="_blank" rel="noopener">yolo-v8</a><span>Custom YOLOv8s detector for football players.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/YOLO-V8-Instance-Segmentation" target="_blank" rel="noopener">YOLO-V8-Instance-Segmentation</a><span>Segmenting disease-affected leaves with YOLOv8-seg.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Deep learning</h4>
+            <ul>
+              <li><a href="https://github.com/HuzaifaKhan958/NIH-CXR8-Classification" target="_blank" rel="noopener">NIH-CXR8-Classification</a><span>InceptionV3 transfer learning on chest X-rays.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/Deep_Learning_MNIST_Digit" target="_blank" rel="noopener">Deep_Learning_MNIST_Digit</a><span>A dense network for handwritten digits in Keras.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/Deep_Learning_Fashion" target="_blank" rel="noopener">Deep_Learning_Fashion</a><span>The same network on Fashion-MNIST.</span></li>
+            </ul>
+            <h4 style="margin-top:24px">Web &amp; TypeScript practice</h4>
+            <ul>
+              <li><a href="https://github.com/HuzaifaKhan958/nextjs_todo_app" target="_blank" rel="noopener">nextjs_todo_app</a><span>Next.js to-do, counter and string-length pages, deployed on Vercel.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958/next_js_13" target="_blank" rel="noopener">next_js_13</a> · <a href="https://github.com/HuzaifaKhan958/ReactApp" target="_blank" rel="noopener">ReactApp</a><span>Next.js 13 routing practice and a React landing page.</span></li>
+              <li><a href="https://github.com/HuzaifaKhan958?tab=repositories&amp;q=typescript" target="_blank" rel="noopener">7 TypeScript CLI apps</a><span>Calculator, ATM, currency converter, guessing game, to-do list, word counter, university management system.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Publications</p>
+        <h2>Papers</h2>
+        <p>Both written with Dr. Muhammad Amir Raza and colleagues, on how energy systems fail and how they can change.</p>
+      </div>
+      <article class="pub">
+        <p class="yr">2024</p>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1038/s41598-024-56167-2" target="_blank" rel="noopener">Managing the low carbon transition pathways through solid waste electricity</a></h3>
+          <p class="authors">M. A. Raza, M. M. Aman, G. Abbas, S. A. Soomro, A. Yousef, E. Touti, N. H. Mirjat and <b>M. H. A. Khan</b></p>
+          <p><span class="venue">Scientific Reports</span>, vol. 14, 5490 · <span class="mono" style="font-size:.88rem">doi:10.1038/s41598-024-56167-2</span></p>
+          <p class="muted">Models Pakistan's whole energy system in LEAP from 2023 to 2053 under 20%, 30% and 40% growth in solid-waste power. At 40% growth, renewables reach 95.2% of the mix and CO<sub>2</sub> emissions fall from 148.26 to 35.46 million tonnes, while capital cost rises from US$13.23 billion to US$363.11 billion.</p>
+        </div>
+      </article>
+      <article class="pub">
+        <p class="yr">2022</p>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.3390/engproc2022020005" target="_blank" rel="noopener">Analysis and proposed remedies for power system blackouts around the globe</a></h3>
+          <p class="authors">M. A. Raza, K. L. Khatri, A. Hussain, <b>M. H. A. Khan</b>, A. Shah and H. Taj</p>
+          <p><span class="venue">Engineering Proceedings</span>, vol. 20, no. 1, p. 5 · presented at the 7th International Electrical Engineering Conference, Karachi, March 2022 · <span class="mono" style="font-size:.88rem">doi:10.3390/engproc2022020005</span></p>
+          <p class="muted">Reviews major blackouts, including India's 2012 outage that affected about 620 million people, with their causes and economic impact. Proposes an improved OPA cascading-failure model with a fast loop (power flow, dispatch, relay protection) and a slow loop (planning), plus Value-at-Risk based risk assessment.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="teaching">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Teaching &amp; mentoring</p>
+        <h2>Explaining things to students</h2>
+        <p>I enjoy the moment a student's circuit finally works and they can tell me why. Teaching is a large part of why I want an academic career.</p>
+      </div>
+      <div class="two-col">
+        <div class="teach-card">
+          <h4>Habib University · 2026 – present</h4>
+          <ul class="course-list">
+            <li><b>Lab</b><span>Feedback Control Systems</span></li>
+            <li><b>Lab</b><span>Introduction to Electrical Engineering</span></li>
+            <li><b>Lab</b><span>Engineering Workshop</span></li>
+          </ul>
+          <p class="muted">Experiment manuals, in-lab support, grading and feedback, consultation hours, and support for undergraduate research projects.</p>
+        </div>
+        <div class="teach-card">
+          <h4>The Disrupt Labs · 2023</h4>
+          <ul class="course-list">
+            <li><b>Course</b><span>Introduction to computer vision, 12 weeks</span></li>
+          </ul>
+          <p class="muted">Written for university students interning at the lab, so they had one clear path instead of a pile of tutorials. Free on <a href="https://github.com/HuzaifaKhan958/Open-CV-Course-For-Beginners" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Education</p>
+        <h2>NED University of Engineering &amp; Technology</h2>
+      </div>
+      <div class="degree">
+        <p><strong>Bachelor of Engineering, Electronic</strong> · Karachi · Oct 2019 – Aug 2023</p>
+        <p class="muted">Thesis: Development of a Trolley-Based Geo-Spatial Indoor Mapping System (graded A+).</p>
+        <div class="stats">
+          <div class="stat"><b>3.69</b><span>CGPA out of 4.00</span></div>
+          <div class="stat"><b>3.77 · 3.69 · 3.69 · 3.60</b><span>GPA by year, first to fourth</span></div>
+          <div class="stat"><b>136</b><span>credit hours</span></div>
+        </div>
+      </div>
+      <div class="grades-wrap">
+        <table class="grades">
+          <caption>Control &amp; power</caption>
+          <tbody>
+            <tr><td>Feedback Control Systems</td><td>A</td></tr>
+            <tr><td>Power Electronics</td><td>B+</td></tr>
+            <tr><td>Electrical Machines</td><td>B+</td></tr>
+            <tr><td>Industrial Electronics</td><td>A−</td></tr>
+            <tr><td>Instrumentation &amp; Measurement</td><td>A−</td></tr>
+          </tbody>
+        </table>
+        <table class="grades">
+          <caption>Signals &amp; systems</caption>
+          <tbody>
+            <tr><td>Signals &amp; Systems</td><td>A</td></tr>
+            <tr><td>Digital Signal Processing</td><td>A</td></tr>
+            <tr><td>Communication Systems</td><td>A</td></tr>
+            <tr><td>Robotics</td><td>A</td></tr>
+            <tr><td>Microprocessor Programming &amp; Interfacing</td><td>B+</td></tr>
+          </tbody>
+        </table>
+        <table class="grades">
+          <caption>Mathematics</caption>
+          <tbody>
+            <tr><td>Probability &amp; Statistics</td><td>A</td></tr>
+            <tr><td>Numerical Methods</td><td>A</td></tr>
+            <tr><td>Linear Algebra &amp; Geometry</td><td>A</td></tr>
+            <tr><td>Differential Equations</td><td>A</td></tr>
+            <tr><td>Differential &amp; Integral Calculus</td><td>A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:20px;font-size:.92rem">Selected courses from the official transcript. The full transcript and degree certificate are available on request.</p>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Certificates &amp; awards</p>
+        <h2>The paperwork behind the claims</h2>
+        <p>Click "View" to see an original certificate or letter on this page. The Coursera and FutureLearn certificates can also be verified online.</p>
+      </div>
+      <div class="cert-groups">
+        <div>
+          <h3 class="group-label" style="margin-top:0">Awards &amp; funding</h3>
+          <ul class="cert-list">
+            <li class="cert"><span class="what">Research funding for my final-year project<span class="who">PKR 78,000 from NGIRI (National Grassroots ICT Research Initiative) and PKR 200,000 from PIDC (Pakistan Industrial Development Corporation) · 2022–23</span></span><span class="acts"><a class="view" href="#p-fyp">See project</a></span></li>
+            <li class="cert"><span class="what">Top 25th percentile overall score, globally<span class="who">The Talent Games, C-Factor gamified assessment · Nov 2024</span></span><span class="acts"><a class="view" href="assets/proof/talent-games-badge.jpg" data-view data-caption="The Talent Games: top 25th percentile overall score globally (18 November 2024)">View</a></span></li>
+            <li class="cert"><span class="what">Amal Career-Prep Fellowship<span class="who">Selected from over 4,500 applicants · batch 242 · Jul – Oct 2022</span></span><span class="acts"><a class="view" href="assets/proof/amal-fellowship.jpg" data-view data-caption="Amal Career-Prep Fellowship, batch 242 (July to October 2022)">View</a></span></li>
+            <li class="cert"><span class="what">International Kangaroo Linguistic Contest, junior level<span class="who">Participation certificate, Haq Foundation School, Karachi · 2016</span></span><span class="acts"><a class="view" href="assets/proof/kangaroo-linguistic-2016.jpg" data-view data-caption="International Kangaroo Linguistic Contest 2016, junior level">View</a></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="group-label" style="margin-top:0">Courses &amp; workshops</h3>
+          <ul class="cert-list">
+            <li class="cert"><span class="what">Machine Learning<span class="who">Stanford University on Coursera, taught by Andrew Ng · Oct 2021</span></span><span class="acts"><a class="view" href="assets/proof/coursera-machine-learning.jpg" data-view data-caption="Machine Learning, Stanford University on Coursera (16 October 2021)">View</a><a class="view" href="https://coursera.org/verify/VTP45MB9TV9P" target="_blank" rel="noopener">Verify</a></span></li>
+            <li class="cert"><span class="what">Python Data Structures<span class="who">University of Michigan on Coursera · Nov 2021</span></span><span class="acts"><a class="view" href="assets/proof/coursera-python-data-structures.jpg" data-view data-caption="Python Data Structures, University of Michigan on Coursera (4 November 2021)">View</a><a class="view" href="https://coursera.org/verify/5WZWZB9BB2TT" target="_blank" rel="noopener">Verify</a></span></li>
+            <li class="cert"><span class="what">Programming for Everybody (Getting Started with Python)<span class="who">University of Michigan on Coursera · Sep 2021</span></span><span class="acts"><a class="view" href="assets/proof/coursera-programming-for-everybody.jpg" data-view data-caption="Programming for Everybody, University of Michigan on Coursera (29 September 2021)">View</a><a class="view" href="https://coursera.org/verify/BGXEBTYDJCRJ" target="_blank" rel="noopener">Verify</a></span></li>
+            <li class="cert"><span class="what">Instrumentation and Control workshop<span class="who">Smart City Lab, National Centre of Artificial Intelligence, NED University · Dec 2021</span></span><span class="acts"><a class="view" href="assets/proof/ncai-instrumentation-control.jpg" data-view data-caption="Instrumentation and Control workshop, Smart City Lab, NCAI, NED University (10 December 2021)">View</a></span></li>
+            <li class="cert"><span class="what">Introduction to Siemens TIA Portal &amp; S7-1200 PLC Programming<span class="who">Automation Play · Dec 2021</span></span><span class="acts"><a class="view" href="assets/proof/automationplay-tia-portal.jpg" data-view data-caption="Introduction to Siemens TIA Portal and S7-1200 PLC Programming, Automation Play (26 December 2021)">View</a></span></li>
+            <li class="cert"><span class="what">Learn PLC Programming and HMI from Scratch<span class="who">Automation Play · Jan 2022</span></span><span class="acts"><a class="view" href="assets/proof/automationplay-plc-hmi.jpg" data-view data-caption="Learn PLC Programming and HMI from Scratch, Automation Play (1 January 2022)">View</a></span></li>
+            <li class="cert"><span class="what">Learn Internet of Things with ESP8266<span class="who">Automation Play · Jan 2022</span></span><span class="acts"><a class="view" href="assets/proof/automationplay-esp8266.jpg" data-view data-caption="Learn Internet of Things with ESP8266, Automation Play (4 January 2022)">View</a></span></li>
+            <li class="cert"><span class="what">Introduction to IIoT &amp; Industry 4.0<span class="who">Automation Play · Jan 2022</span></span><span class="acts"><a class="view" href="assets/proof/automationplay-iiot.jpg" data-view data-caption="Introduction to IIoT and Industry 4.0, Automation Play (6 January 2022)">View</a></span></li>
+            <li class="cert"><span class="what">Introduction to Business Management<span class="who">King's College London on FutureLearn · May 2020</span></span><span class="acts"><a class="view" href="assets/proof/kcl-business-management.jpg" data-view data-caption="Introduction to Business Management, King's College London on FutureLearn (18 May 2020)">View</a><a class="view" href="https://www.futurelearn.com/certificates/lh6cyi1" target="_blank" rel="noopener">Verify</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk about research</h2>
+        <p class="muted">If you supervise work on energy access, microgrids, storage or control, I would be glad to hear from you. My <a href="assets/docs/Huzaifa-Khan-Research-Proposal.pdf" target="_blank" rel="noopener">full research proposal</a> is available as a PDF, and I can share my transcript on request.</p>
+        <div class="email-row">
+          <span class="email" id="email">mhkhan1799@gmail.com</span>
+          <button type="button" class="btn" id="copy-email">Copy email</button>
+          <span class="copied" id="copy-msg" role="status"></span>
+        </div>
+        <div class="links">
+          <a class="btn" href="mailto:mhkhan1799@gmail.com">Open in mail app</a>
+          <a class="btn" href="assets/docs/Huzaifa-Khan-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/mohammad-huzaifa-ahmed-khan-ee/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/HuzaifaKhan958" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohammad Huzaifa Ahmed Khan · Karachi, Pakistan</span>
+    <span>Last updated October 2026</span>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-cap">
+  <div class="viewer-bar">
+    <p id="viewer-cap"></p>
+    <div class="viewer-acts">
+      <a class="view" id="viewer-open" href="#" target="_blank" rel="noopener">Full size</a>
+      <button type="button" class="view" id="viewer-close">Close</button>
+    </div>
+  </div>
+  <div class="viewer-body"><img id="viewer-img" alt=""></div>
+</dialog>
+
+<script>
+(function(){
+  /* Proof and image viewer */
+  var dlg=document.getElementById('viewer'), img=document.getElementById('viewer-img'),
+      cap=document.getElementById('viewer-cap'), openLink=document.getElementById('viewer-open');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-view]');
+    if(!a||!dlg.showModal) return;
+    e.preventDefault();
+    var src=a.getAttribute('href'), text=a.getAttribute('data-caption')||'';
+    img.src=src; img.alt=text; cap.textContent=text; openLink.href=src;
+    dlg.showModal();
+  });
+  document.getElementById('viewer-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',function(){ img.removeAttribute('src'); });
+
+  /* Copy email */
+  var copyBtn=document.getElementById('copy-email'), msg=document.getElementById('copy-msg'), em=document.getElementById('email');
+  copyBtn.addEventListener('click',function(){
+    var addr=em.textContent.trim();
+    function selectIt(){ var r=document.createRange(); r.selectNodeContents(em); var s=getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent='Selected. Press Ctrl+C or ⌘C to copy.'; }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(addr).then(function(){msg.textContent='Copied';},selectIt);
+      } else selectIt();
+    }catch(err){ selectIt(); }
+  });
+
+  /* Energy-Matka pooling calculator (Eppen 1979), with the pilot cases from the proposal */
+  var MU=300, Z=1.645, USD_PER_KWH=250;
+  var n=document.getElementById('m-n'), rho=document.getElementById('m-rho'), cv=document.getElementById('m-cv');
+  var presets=[].slice.call(document.querySelectorAll('.preset'));
+  var measured=document.getElementById('m-measured');
+  function fmt(x){ return Math.round(x).toLocaleString('en-US')+' Wh'; }
+  function same(a,b){ return Math.abs(a-b)<1e-6; }
+  function update(){
+    var N=+n.value, r=+rho.value, c=+cv.value, SIGMA=c*MU;
+    var ind=N*(MU+Z*SIGMA), base=N*MU;
+    var pool=base+Z*SIGMA*Math.sqrt(N*(1+(N-1)*r));
+    document.getElementById('m-n-out').textContent=N;
+    document.getElementById('m-rho-out').textContent=r.toFixed(2);
+    document.getElementById('m-cv-out').textContent=Math.round(c*100)+'%';
+    document.getElementById('m-ind').textContent=fmt(ind);
+    document.getElementById('m-pool').textContent=fmt(pool);
+    document.getElementById('m-ind-mean').style.width=(base/ind*100)+'%';
+    document.getElementById('m-ind-buf').style.width=((ind-base)/ind*100)+'%';
+    document.getElementById('m-pool-mean').style.width=(base/ind*100)+'%';
+    document.getElementById('m-pool-buf').style.width=((pool-base)/ind*100)+'%';
+    var save=(1-pool/ind)*100;
+    document.getElementById('m-save').textContent=(Math.abs(save)<0.05?0:save).toFixed(1)+'%';
+    var usd=(ind-pool)/N/1000*USD_PER_KWH;
+    document.getElementById('m-usd').textContent='US$'+Math.max(0,Math.round(usd));
+    var shown=null;
+    presets.forEach(function(b){
+      var on=N===12&&same(+b.dataset.rho,r)&&same(+b.dataset.cv,c);
+      b.setAttribute('aria-pressed',on?'true':'false');
+      if(on&&b.dataset.measured) shown=b;
+    });
+    if(shown){ measured.textContent='Measured in my pilot for the Uttar Pradesh '+shown.dataset.season+': '+shown.dataset.measured+'.'; measured.hidden=false; }
+    else measured.hidden=true;
+  }
+  n.addEventListener('input',update); rho.addEventListener('input',update); cv.addEventListener('input',update);
+  presets.forEach(function(b){ b.addEventListener('click',function(){ rho.value=b.dataset.rho; cv.value=b.dataset.cv; n.value=12; update(); }); });
+  update();
+
+  /* Career strip, drawn to scale; redrawn when the theme changes */
+  var svg=document.getElementById('career'); if(!svg) return;
+  function drawCareer(){
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  var NS='http://www.w3.org/2000/svg', X0=128, X1=740, Y0=2019.5, Y1=2027;
+  function x(t){ return X0+(t-Y0)/(Y1-Y0)*(X1-X0); }
+  function el(tag,attrs,text){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; svg.appendChild(e); return e; }
+  var css=getComputedStyle(document.documentElement);
+  function tok(name){ return css.getPropertyValue(name).trim(); }
+  var C={ink:tok('--ink'),ink3:tok('--ink-3'),rule:tok('--rule'),study:tok('--study'),ind:tok('--industry'),res:tok('--accent'),bg:tok('--surface'),gold:tok('--gold')};
+  var FONT='Archivo, Helvetica Neue, Arial, sans-serif';
+  var rows=[{label:'Study',y:34},{label:'Industry',y:84},{label:'Research',y:134}];
+  for(var yr=2020; yr<=2027; yr++){
+    el('line',{x1:x(yr),x2:x(yr),y1:14,y2:150,stroke:C.rule,'stroke-width':1});
+    el('text',{x:x(yr),y:170,'text-anchor':'middle','font-size':11.5,'font-weight':600,'font-family':FONT,fill:C.ink3},String(yr));
+  }
+  rows.forEach(function(r){ el('text',{x:0,y:r.y+13,'font-size':12.5,'font-weight':600,'font-family':FONT,fill:C.ink3},r.label); });
+  var bars=[
+    {row:0,a:2019.75,b:2023.667,c:C.study,t:'NED University, B.E.'},
+    {row:1,a:2022.667,b:2023.833,c:C.ind,t:'Disrupt Labs'},
+    {row:1,a:2023.833,b:2025.0,c:C.ind,t:'Gatron'},
+    {row:1,a:2025.05,b:2025.845,c:C.ind,t:'PSO'},
+    {row:1,a:2026.0,b:2026.583,c:C.ind,t:'Unisons',dash:true},
+    {row:2,a:2025.845,b:2026.75,c:C.res,t:'NUST'},
+    {row:2,a:2026.667,b:2026.833,c:C.res,t:'Habib',open:true,sep:true}
+  ];
+  bars.forEach(function(b){
+    var y=rows[b.row].y, w=Math.max(3,x(b.b)-x(b.a));
+    var r=el('rect',{x:x(b.a),y:y,width:w,height:18,rx:2,fill:b.c});
+    if(b.sep){ r.setAttribute('stroke',C.bg); r.setAttribute('stroke-width',1.5); }
+    if(b.dash){ r.setAttribute('fill',C.bg); r.setAttribute('stroke',C.ind); r.setAttribute('stroke-width',1.5); r.setAttribute('stroke-dasharray','4 3'); }
+    if(b.open){ el('line',{x1:x(b.b),x2:x(Y1)-2,y1:y+9,y2:y+9,stroke:C.res,'stroke-width':2,'stroke-dasharray':'3 3'}); }
+    el('text',{x:x(b.a)+(b.row===2?5:1),y:y-5,'font-size':12,'font-weight':500,'font-family':FONT,fill:C.ink},b.t);
+  });
+  var sw=x(2025.845);
+  el('line',{x1:sw,x2:sw,y1:8,y2:156,stroke:C.gold,'stroke-width':2});
+  el('text',{x:sw-6,y:12,'font-size':12,'font-weight':700,'font-family':FONT,fill:C.res,'text-anchor':'end'},'Nov 2025: back to research');
+  }
+  drawCareer();
+  try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawCareer); }catch(e){}
+  try{ new MutationObserver(drawCareer).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawCareer);
+})();
+</script>
+</body>
+</html>

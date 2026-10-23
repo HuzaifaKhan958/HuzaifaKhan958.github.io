@@ -124,7 +124,6 @@ main section{padding-block:72px;border-top:1px solid var(--rule);scroll-margin-t
 .sheet dt{font:650 .92rem/1.5 var(--f-body);font-stretch:var(--w-label);color:var(--ink-3);padding-top:15px}
 .sheet dd{min-width:0}
 .sheet dt:nth-last-of-type(1),.sheet dd:nth-last-of-type(1){border-bottom:0}
-.sheet dd.note{color:var(--ink-2);font-style:italic}
 @media (max-width:560px){.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}.sheet dd{padding-top:4px}}
 
 /* About */
@@ -292,6 +291,12 @@ dialog.viewer::backdrop{background:var(--backdrop)}
 .viewer-body img{max-height:calc(100vh - 140px);width:auto;max-width:100%;border-radius:4px}
 
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+/* One page at a time (switched on by the script; without it the whole site shows as one long page) */
+.paged main section{border-top:0;padding-block:52px 40px}
+.paged .hero{padding-bottom:40px}
+.project{scroll-margin-top:76px}
+.nav a[aria-current="page"]{color:var(--accent-ink);background:var(--accent-wash);font-weight:650}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mohammad Huzaifa Ahmed Khan">
@@ -303,7 +308,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top">Huzaifa Khan</a>
+    <a class="brand" href="#quick">Huzaifa Khan</a>
     <nav class="nav" aria-label="Sections">
       <a href="#quick">Quick read</a>
       <a href="#about">About</a>
@@ -320,7 +325,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
 </header>
 
 <main id="top">
-  <div class="wrap hero">
+  <div class="wrap hero" data-page="quick">
     <div class="hero-grid">
       <img class="portrait" src="assets/img/huzaifa.jpg" alt="Portrait of Mohammad Huzaifa Ahmed Khan" width="560" height="700">
       <div class="hero-text">
@@ -351,7 +356,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
         <dt>Now</dt>
         <dd><strong>Research Assistant, Habib University</strong> (Sep 2026 to present). I run the Feedback Control Systems, Introduction to Electrical Engineering and Engineering Workshop labs.</dd>
         <dt>Before</dt>
-        <dd><strong>Research Officer, NUST</strong> (Nov 2025 to Sep 2026). Built a hardware-in-the-loop test bench for a PLC migration and a DAQ-based acoustic test system, both in MATLAB.</dd>
+        <dd><strong>Research Officer, NUST</strong> (Dec 2025 to Aug 2026). Built a hardware-in-the-loop test bench for a PLC migration and a DAQ-based acoustic test system, both in MATLAB.</dd>
         <dt>Why the switch</dt>
         <dd>I left a secure, well-paid job at Pakistan State Oil in 2025 to come back to research. <a href="#about">The short story</a>.</dd>
         <dt>Industry</dt>
@@ -362,13 +367,11 @@ dialog.viewer::backdrop{background:var(--backdrop)}
         <dd>B.E. Electronic Engineering, NED University, 2023. CGPA <span class="num">3.69 / 4.00</span>. Final-year project graded A+ and funded with <span class="num">PKR 278,000</span> from two national programmes.</dd>
         <dt>Toolbox</dt>
         <dd>MATLAB, Python, C, PLCs (Schneider M580, Siemens S7-300), Modbus TCP, Profibus, MQTT, SQL, DAQ hardware, OpenCV, PVsyst.</dd>
-        <dt>Operating range</dt>
-        <dd class="note">Tested in Karachi summers above 40 °C. That heat is a big part of why I care about storage and cooling.</dd>
       </dl>
     </div>
   </div>
 
-  <section id="about">
+  <section id="about" data-page="about">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">About</p>
@@ -386,7 +389,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
           <cite>Why I left Pakistan State Oil for a research job</cite>
         </blockquote>
         <figure>
-          <div class="strip" role="img" aria-label="Timeline: NED University 2019 to 2023; The Disrupt Labs Sep 2022 to Oct 2023; Gatron Nov 2023 to Dec 2024; Pakistan State Oil Jan to Nov 2025; NUST Nov 2025 to Sep 2026; Habib University from Sep 2026; Unisons project work Jan to Jul 2026.">
+          <div class="strip" role="img" aria-label="Timeline: NED University 2019 to 2023; The Disrupt Labs Sep 2022 to Oct 2023; Gatron Nov 2023 to Dec 2024; Pakistan State Oil Jan to Nov 2025; NUST Dec 2025 to Aug 2026; Habib University from Sep 2026; Unisons project work Jan to Jul 2026.">
             <svg id="career" viewBox="0 0 760 178" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
           </div>
           <figcaption class="strip-cap">Where my time has gone since 2019, drawn to scale. The gold line marks the move from industry back to research. On a phone, scroll the chart sideways.</figcaption>
@@ -401,7 +404,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="research">
+  <section id="research" data-page="research">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What I want to research</p>
@@ -472,7 +475,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="experience">
+  <section id="experience" data-page="experience">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Experience</p>
@@ -495,7 +498,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
         </div>
       </article>
       <article class="role">
-        <p class="when">Nov 2025 – Sep 2026</p>
+        <p class="when">Dec 2025 – Aug 2026</p>
         <div class="role-body">
           <div class="role-head"><h3>Research Officer</h3><span class="badge">Research</span></div>
           <p class="org">National University of Sciences &amp; Technology (NUST), Karachi campus</p>
@@ -504,7 +507,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
             <li>Designed control logic for the AIP system on a Schneider M580 PLC.</li>
             <li>Built a MATLAB and ADLINK DAQ-2005 test system for an underwater acoustic target: signal generation, recording and spectral review. <a href="#p-fat">Project</a></li>
           </ul>
-          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-nust.jpg" data-view data-caption="Experience certificate: Research Officer, Power Systems Research Lab, NUST (5 November 2025 to 30 September 2026)">View experience letter</a></div>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-nust.jpg" data-view data-caption="Experience certificate: Research Officer, Power Systems Research Lab, NUST">View experience letter</a></div>
         </div>
       </article>
 
@@ -518,7 +521,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
             <li>Ran monthly ESG (environmental, social and governance) awareness sessions across departments to build understanding of ESG principles.</li>
             <li>Led an ablution-water reuse system at the head office, cutting fresh-water use and supplying the green plantation drive.</li>
           </ul>
-          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-pso.jpg" data-view data-caption="Service certificate from Pakistan State Oil (20 January to 5 November 2025)">View service certificate</a></div>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-pso.jpg" data-view data-caption="Service certificate from Pakistan State Oil">View experience letter</a></div>
         </div>
       </article>
       <article class="role">
@@ -535,6 +538,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
             <li>Led a machine-to-SAP integration with SAP Plant Connectivity, sending machine data straight into the PP, PM and QM modules and removing manual entry.</li>
           </ul>
           <p class="aside-note">On one site inspection I found about 77 solar panels damaged by gunfire. The monitoring dashboard had not shown it. Since then I always walk the rows.</p>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/letter-gatron.jpg" data-view data-caption="Experience letter from Gatron (Industries) Limited">View experience letter</a></div>
         </div>
       </article>
       <article class="role">
@@ -551,10 +555,10 @@ dialog.viewer::backdrop{background:var(--backdrop)}
         </div>
       </article>
 
-      <h3 class="group-label">Fellowship, internships &amp; service</h3>
+      <h3 class="group-label">Fellowship, internships &amp; volunteer service</h3>
       <ul class="small-roles">
         <li><span class="when">Jul – Oct 2022</span><span class="what"><strong>Amal Career-Prep Fellowship</strong><span>Selected from over 4,500 applicants. 150 hours of training in communication, leadership and problem-solving; supported by Stanford University, PepsiCo and Acumen.</span></span><a class="view" href="assets/proof/amal-fellowship.jpg" data-view data-caption="Amal Career-Prep Fellowship, batch 242 (July to October 2022)">View</a></li>
-        <li><span class="when">Jun – Sep 2023</span><span class="what"><strong>Intern, Rapid Support</strong><span>RapidCompute, Cyber Internet Services (Cybernet), Karachi.</span></span><span></span></li>
+        <li><span class="when">Jun – Sep 2023</span><span class="what"><strong>Intern, Rapid Support</strong><span>RapidCompute, Cyber Internet Services (Cybernet), Karachi.</span></span><a class="view" href="assets/proof/letter-rapidcompute.jpg" data-view data-caption="Internship letter from RapidCompute, Cyber Internet Services">View</a></li>
         <li><span class="when">Jun 2023</span><span class="what"><strong>Community service volunteer</strong><span>Dar-ul-Sukun, Karachi. Two weeks caring for children and adults with physical and intellectual disabilities.</span></span><span></span></li>
         <li><span class="when">Apr 2022</span><span class="what"><strong>Intern, Maintenance &amp; Services Division</strong><span>Peoples Steel Mills, Karachi. Two weeks of industrial training.</span></span><a class="view" href="assets/proof/letter-peoples-steel.jpg" data-view data-caption="Internship letter, Peoples Steel Mills Ltd. (22 April 2022)">View</a></li>
         <li><span class="when">Early 2022</span><span class="what"><strong>Virtual intern, Power Systems &amp; IIoT</strong><span>ZIMCO International Corporation, Karachi. Six weeks.</span></span><a class="view" href="assets/proof/letter-zimco.jpg" data-view data-caption="Internship letter, ZIMCO International Corp. (22 January 2022)">View</a></li>
@@ -563,7 +567,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="projects">
+  <section id="projects" data-page="projects">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Projects</p>
@@ -699,6 +703,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
           </div>
           <p class="col">Commercial indoor mapping trolleys use expensive 3D scanners. Our team of four built a cost-effective one from three 2D Hokuyo laser scanners, then turned its scans into georeferenced 3D point clouds and a building model. The project won funding from two national programmes.</p>
           <ul class="facts"><li>PKR 78,000 · NGIRI</li><li>PKR 200,000 · PIDC</li><li>50 × 40 m² surveyed</li><li>≈ 15 min to scan</li></ul>
+          <div class="acts" style="justify-content:flex-start"><a class="view" href="assets/proof/ngiri-funding-email.jpg" data-view data-caption="Email from the National Grassroots ICT Research Initiative (NGIRI) confirming funding for my final-year project">View NGIRI funding email</a></div>
           <div class="figs lopsided">
             <figure>
               <a class="zoom" href="assets/img/fyp-trolley.jpg" data-view data-caption="The finished trolley with its laser scanner box, cameras and laptop."><img src="assets/img/fyp-trolley.jpg" alt="Mapping trolley with scanner box, cameras and laptop on top" width="393" height="704" loading="lazy"></a>
@@ -827,7 +832,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="publications">
+  <section id="publications" data-page="publications">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Publications</p>
@@ -855,7 +860,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="teaching">
+  <section id="teaching" data-page="teaching">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Teaching &amp; mentoring</p>
@@ -883,7 +888,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="education">
+  <section id="education" data-page="education">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Education</p>
@@ -892,6 +897,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
       <div class="degree">
         <p><strong>Bachelor of Engineering, Electronic</strong> · Karachi · Oct 2019 – Aug 2023</p>
         <p class="muted">Thesis: Development of a Trolley-Based Geo-Spatial Indoor Mapping System (graded A+).</p>
+        <div class="acts" style="justify-content:flex-start;margin-top:6px"><a class="view" href="assets/proof/ned-transcript.jpg" data-view data-caption="Official transcript, NED University of Engineering &amp; Technology (front and back)">View transcript</a><a class="view" href="assets/proof/ned-degree.jpg" data-view data-caption="Bachelor of Engineering degree certificate, NED University of Engineering &amp; Technology (front and back)">View degree</a></div>
         <div class="stats">
           <div class="stat"><b>3.69</b><span>CGPA out of 4.00</span></div>
           <div class="stat"><b>3.77 · 3.69 · 3.69 · 3.60</b><span>GPA by year, first to fourth</span></div>
@@ -930,11 +936,11 @@ dialog.viewer::backdrop{background:var(--backdrop)}
           </tbody>
         </table>
       </div>
-      <p class="muted" style="margin-top:20px;font-size:.92rem">Selected courses from the official transcript. The full transcript and degree certificate are available on request.</p>
+      <p class="muted" style="margin-top:20px;font-size:.92rem">Selected courses from the official transcript.</p>
     </div>
   </section>
 
-  <section id="certificates">
+  <section id="certificates" data-page="certificates">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Certificates &amp; awards</p>
@@ -945,7 +951,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
         <div>
           <h3 class="group-label" style="margin-top:0">Awards &amp; funding</h3>
           <ul class="cert-list">
-            <li class="cert"><span class="what">Research funding for my final-year project<span class="who">PKR 78,000 from NGIRI (National Grassroots ICT Research Initiative) and PKR 200,000 from PIDC (Pakistan Industrial Development Corporation) · 2022–23</span></span><span class="acts"><a class="view" href="#p-fyp">See project</a></span></li>
+            <li class="cert"><span class="what">Research funding for my final-year project<span class="who">PKR 78,000 from NGIRI (National Grassroots ICT Research Initiative) and PKR 200,000 from PIDC (Pakistan Industrial Development Corporation) · 2022–23</span></span><span class="acts"><a class="view" href="assets/proof/ngiri-funding-email.jpg" data-view data-caption="Email from the National Grassroots ICT Research Initiative (NGIRI) confirming funding for my final-year project">View</a><a class="view" href="#p-fyp">See project</a></span></li>
             <li class="cert"><span class="what">Top 25th percentile overall score, globally<span class="who">The Talent Games, C-Factor gamified assessment · Nov 2024</span></span><span class="acts"><a class="view" href="assets/proof/talent-games-badge.jpg" data-view data-caption="The Talent Games: top 25th percentile overall score globally (18 November 2024)">View</a></span></li>
             <li class="cert"><span class="what">Amal Career-Prep Fellowship<span class="who">Selected from over 4,500 applicants · batch 242 · Jul – Oct 2022</span></span><span class="acts"><a class="view" href="assets/proof/amal-fellowship.jpg" data-view data-caption="Amal Career-Prep Fellowship, batch 242 (July to October 2022)">View</a></span></li>
             <li class="cert"><span class="what">International Kangaroo Linguistic Contest, junior level<span class="who">Participation certificate, Haq Foundation School, Karachi · 2016</span></span><span class="acts"><a class="view" href="assets/proof/kangaroo-linguistic-2016.jpg" data-view data-caption="International Kangaroo Linguistic Contest 2016, junior level">View</a></span></li>
@@ -969,12 +975,12 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" data-page="contact">
     <div class="wrap">
       <div class="contact-card">
         <p class="eyebrow">Contact</p>
         <h2>Let's talk about research</h2>
-        <p class="muted">If you supervise work on energy access, microgrids, storage or control, I would be glad to hear from you. My <a href="assets/docs/Huzaifa-Khan-Research-Proposal.pdf" target="_blank" rel="noopener">full research proposal</a> is available as a PDF, and I can share my transcript on request.</p>
+        <p class="muted">If you supervise work on energy access, microgrids, storage or control, I would be glad to hear from you. My <a href="assets/docs/Huzaifa-Khan-Research-Proposal.pdf" target="_blank" rel="noopener">full research proposal</a> is available as a PDF.</p>
         <div class="email-row">
           <span class="email" id="email">mhkhan1799@gmail.com</span>
           <button type="button" class="btn" id="copy-email">Copy email</button>
@@ -990,6 +996,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     </div>
   </section>
 </main>
+
 
 <footer>
   <div class="wrap">
@@ -1011,6 +1018,36 @@ dialog.viewer::backdrop{background:var(--backdrop)}
 
 <script>
 (function(){
+  /* One page at a time: each nav item shows only its own page; Quick read is the default */
+  var pages=[].slice.call(document.querySelectorAll('main > [data-page]'));
+  var navLinks=[].slice.call(document.querySelectorAll('.nav a'));
+  function pageFor(id){
+    var t=id?document.getElementById(id):null;
+    var pg=t?t.closest('[data-page]'):null;
+    return {page:pg||pages[0], target:(pg&&t!==pg&&id!=='quick')?t:null};
+  }
+  function show(hash){
+    var r=pageFor((hash||'').replace(/^#/,''));
+    var name=r.page.getAttribute('data-page');
+    pages.forEach(function(p){ p.hidden=(p!==r.page); });
+    navLinks.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+name;
+      if(on){ a.setAttribute('aria-current','page'); var nav=a.parentNode; nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2; }
+      else a.removeAttribute('aria-current');
+    });
+    if(r.target){ r.target.scrollIntoView({block:'start'}); }
+    else { try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); } }
+  }
+  if(pages.length){
+    document.documentElement.classList.add('paged');
+    window.addEventListener('hashchange',function(){ show(location.hash); });
+    document.addEventListener('click',function(e){
+      var a=e.target.closest('a[href^="#"]');
+      if(a&&!a.hasAttribute('data-view')&&a.getAttribute('href')===location.hash){ e.preventDefault(); show(location.hash); }
+    });
+    show(location.hash);
+  }
+
   /* Proof and image viewer */
   var dlg=document.getElementById('viewer'), img=document.getElementById('viewer-img'),
       cap=document.getElementById('viewer-cap'), openLink=document.getElementById('viewer-open');
@@ -1096,9 +1133,9 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     {row:0,a:2019.75,b:2023.667,c:C.study,t:'NED University, B.E.'},
     {row:1,a:2022.667,b:2023.833,c:C.ind,t:'Disrupt Labs'},
     {row:1,a:2023.833,b:2025.0,c:C.ind,t:'Gatron'},
-    {row:1,a:2025.05,b:2025.845,c:C.ind,t:'PSO'},
+    {row:1,a:2025.0,b:2025.917,c:C.ind,t:'PSO'},
     {row:1,a:2026.0,b:2026.583,c:C.ind,t:'Unisons',dash:true},
-    {row:2,a:2025.845,b:2026.75,c:C.res,t:'NUST'},
+    {row:2,a:2025.917,b:2026.667,c:C.res,t:'NUST'},
     {row:2,a:2026.667,b:2026.833,c:C.res,t:'Habib',open:true,sep:true}
   ];
   bars.forEach(function(b){
@@ -1109,7 +1146,7 @@ dialog.viewer::backdrop{background:var(--backdrop)}
     if(b.open){ el('line',{x1:x(b.b),x2:x(Y1)-2,y1:y+9,y2:y+9,stroke:C.res,'stroke-width':2,'stroke-dasharray':'3 3'}); }
     el('text',{x:x(b.a)+(b.row===2?5:1),y:y-5,'font-size':12,'font-weight':500,'font-family':FONT,fill:C.ink},b.t);
   });
-  var sw=x(2025.845);
+  var sw=x(2025.917);
   el('line',{x1:sw,x2:sw,y1:8,y2:156,stroke:C.gold,'stroke-width':2});
   el('text',{x:sw-6,y:12,'font-size':12,'font-weight':700,'font-family':FONT,fill:C.res,'text-anchor':'end'},'Nov 2025: back to research');
   }

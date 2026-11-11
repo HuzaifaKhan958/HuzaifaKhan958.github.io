@@ -1,6 +1,6 @@
 # Mohammad Huzaifa Ahmed Khan · Portfolio
 
-Personal academic portfolio for master's scholarship applications. Plain HTML and CSS, no build step, no tracking.
+Personal academic portfolio for graduate scholarship applications. Plain HTML and CSS, no build step, no tracking.
 
 Live site (after publishing): https://huzaifakhan958.github.io/
 
